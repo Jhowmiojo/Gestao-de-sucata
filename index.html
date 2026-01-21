@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Calculadora de Sucatas</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js"></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>Calculadora & Gestão de Sucatas</h1>
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="compras">Compras</button>
+            <button class="tab-btn" data-tab="vendas">Vendas</button>
+            <button class="tab-btn" data-tab="estoque">Estoque</button>
+            <button class="tab-btn" data-tab="config">Configurações</button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- COMPRAS -->
+        <section id="compras" class="tab active">
+            <h2>Registrar Compra</h2>
+            <form id="formCompra" class="card">
+                <div class="row">
+                    <label>Material</label>
+                    <div class="inline">
+                        <select id="compMaterial"></select>
+                        <button type="button" id="btnAddMaterial" class="secondary">+ Material</button>
+                    </div>
+                </div>
+                <div class="row">
+                    <label>Peso</label>
+                    <div class="inline">
+                        <input type="number" min="0" step="0.001" id="compPeso" placeholder="0,000" />
+                        <select id="compPesoUn">
+                            <option value="kg">kg</option>
+                            <option value="g">g</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row">
+                    <label>Preço Unitário</label>
+                    <div class="inline">
+                        <input type="number" min="0" step="0.01" id="compPreco" placeholder="0,00" />
+                        <select id="compPrecoUn">
+                            <option value="perkg">R$/kg</option>
+                            <option value="perg">R$/g</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row total">
+                    <label>Valor Total</label>
+                    <output id="compTotal">R$ 0,00</output>
+                </div>
+                <div class="actions">
+                    <button type="submit" class="primary">Registrar Compra</button>
+                    <button type="reset" class="danger">Limpar</button>
+                </div>
+            </form>
+            <div class="history">
+                <h3>Histórico de Compras</h3>
+                <table id="tblCompras" class="table">
+                    <thead>
+                        <tr>
+                            <th>Data</th>
+                            <th>Material</th>
+                            <th>Peso</th>
+                            <th>Preço Unit.</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- VENDAS -->
+        <section id="vendas" class="tab">
+            <h2>Registrar Venda</h2>
+            <form id="formVenda" class="card">
+                <div class="row">
+                    <label>Material</label>
+                    <select id="vendMaterial"></select>
+                </div>
+                <div class="row">
+                    <label>Peso</label>
+                    <div class="inline">
+                        <input type="number" min="0" step="0.001" id="vendPeso" placeholder="0,000" />
+                        <select id="vendPesoUn">
+                            <option value="kg">kg</option>
+                            <option value="g">g</option>
+                        </select>
+                    </div>
+                    <small id="vendEstoqueInfo" class="muted"></small>
+                </div>
+                <div class="row">
+                    <label>Preço Unitário</label>
+                    <div class="inline">
+                        <input type="number" min="0" step="0.01" id="vendPreco" placeholder="0,00" />
+                        <select id="vendPrecoUn">
+                            <option value="perkg">R$/Kg</option>
+                            <option value="perg">R$/G</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row total">
+                    <label>Valor Total</label>
+                    <output id="vendTotal">R$ 0,00</output>
+                </div>
+                <div class="actions">
+                    <button type="submit" class="primary">Registrar Venda</button>
+                    <button type="reset" class="danger">Limpar</button>
+                </div>
+            </form>
+            <div class="history">
+                <h3>Histórico de Vendas</h3>
+                <table id="tblVendas" class="table">
+                    <thead>
+                        <tr>
+                            <th>Data</th>
+                            <th>Material</th>
+                            <th>Peso</th>
+                            <th>Preço Unit.</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ESTOQUE -->
+        <section id="estoque" class="tab">
+            <h2>Estoque</h2>
+            <div class="card">
+                <table id="tblEstoque" class="table">
+                    <thead>
+                        <tr>
+                            <th>Material</th>
+                            <th>Quantidade (Kg)</th>
+                            <th>Custo Médio (R$/Kg)</th>
+                            <th>Valor Estimado</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="3" class="right"><strong>Total do Estoque</strong></td>
+                            <td id="estoqueTotal">R$ 0,00</td>
+                        </tr>
+                    </tfoot>
+                </table>
+                <div class="actions">
+                    <button id="btnExport" class="secondary">Exportar Dados</button>
+                    <label class="import-label">
+                        Importar JSON
+                        <input type="file" id="fileImport" accept="application/json" />
+                    </label>
+                    <button id="btnZerar" class="danger">Zerar Tudo</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONFIGURAÇÕES (sentado montado) -->
+        <section id="config" class="tab">
+            <h2>Configurações</h2>
+            <div class="card">
+                <div class="row">
+                    <label>Lista de Materiais</label>
+                    <div id="listaMateriais" class="chips"></div>
+                    <div class="inline">
+                        <input type="text" id="novoMaterial" placeholder="Novo material" />
+                        <button id="btnSalvarMaterial" class="secondary">Adicionar</button>
+                    </div>
+                    <small class="muted">Dica: exemplos — Ferro, Cobre, Alumínio, Latão, Aço Inox, Chumbo.</small>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="muted">
+        <small>Feito para auxiliar no cálculo e controle de sucatas. Dados salvos no navegador (localStorage).</small>
+    </footer>
+
+    <div id="toast" class="toast" hidden></div>
+    </script>
+</body>
+
+</html>
